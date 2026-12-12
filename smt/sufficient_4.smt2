@@ -1,0 +1,47 @@
+(set-logic QF_LIA)
+; benchmark generated from python API
+(set-info :status unknown)
+(declare-fun q () Int)
+(declare-fun x () Int)
+(declare-fun y () Int)
+(assert
+ (>= q 5))
+(assert
+ (>= x 0))
+(assert
+ (< x y))
+(assert
+ (let ((?x14 (* 6 q)))
+ (let ((?x2750 (+ ?x14 4)))
+ (< y ?x2750))))
+(assert
+ (let (($x1943 (>= y 0)))
+ (let ((?x9072 (ite $x1943 (- y 0) (- 0 y))))
+ (let ((?x14 (* 6 q)))
+ (let ((?x2750 (+ ?x14 4)))
+ (let ((?x556 (ite (<= (* 2 ?x9072) ?x2750) ?x9072 (- ?x2750 ?x9072))))
+ (let (($x1386 (>= x 0)))
+ (let ((?x49 (ite $x1386 (- x 0) (- 0 x))))
+ (let ((?x1452 (ite (<= (* 2 ?x49) ?x2750) ?x49 (- ?x2750 ?x49))))
+ (= (ite (= ?x1452 1) 2 (div (+ ?x1452 2) 3)) (ite (= ?x556 1) 2 (div (+ ?x556 2) 3))))))))))))
+(assert
+ (let (($x1157 (>= y 4)))
+ (let ((?x685 (ite $x1157 (- y 4) (- 4 y))))
+ (let ((?x14 (* 6 q)))
+ (let ((?x2750 (+ ?x14 4)))
+ (let ((?x1886 (ite (<= (* 2 ?x685) ?x2750) ?x685 (- ?x2750 ?x685))))
+ (let (($x754 (>= x 4)))
+ (let ((?x9150 (ite $x754 (- x 4) (- 4 x))))
+ (let ((?x5394 (ite (<= (* 2 ?x9150) ?x2750) ?x9150 (- ?x2750 ?x9150))))
+ (= (ite (= ?x5394 1) 2 (div (+ ?x5394 2) 3)) (ite (= ?x1886 1) 2 (div (+ ?x1886 2) 3))))))))))))
+(assert
+ (let (($x9106 (>= y 8)))
+(let ((?x1611 (ite $x9106 (- y 8) (- 8 y))))
+(let ((?x14 (* 6 q)))
+(let ((?x2750 (+ ?x14 4)))
+(let ((?x2262 (ite (<= (* 2 ?x1611) ?x2750) ?x1611 (- ?x2750 ?x1611))))
+(let (($x6202 (>= x 8)))
+(let ((?x9352 (ite $x6202 (- x 8) (- 8 x))))
+(let ((?x2668 (ite (<= (* 2 ?x9352) ?x2750) ?x9352 (- ?x2750 ?x9352))))
+(= (ite (= ?x2668 1) 2 (div (+ ?x2668 2) 3)) (ite (= ?x2262 1) 2 (div (+ ?x2262 2) 3))))))))))))
+(check-sat)

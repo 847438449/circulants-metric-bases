@@ -1,0 +1,12 @@
+\begin{verbatim}
+def count(n):
+    t = [min(i, n-i) for i in range(n)]
+    d = [2 if a == 1 else (a+2)//3 for a in t]
+    pairs = [(i, j) for j in range(n) for i in range(j)
+             if d[i] == d[j]]
+    M = [sum(1 << h for h, (i,j) in enumerate(pairs)
+             if d[i-w] == d[j-w]) for w in range(n)]
+    return sum((M[i] & M[j] & M[l]) == 0
+               for i in range(1,n) for j in range(i+1,n)
+               for l in range(j+1,n))
+\end{verbatim}
